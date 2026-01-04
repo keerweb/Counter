@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timer Counter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #7980a9, #07284d);
+        }
+
+        .timer-card {
+    width: 320px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+
+
+
+
+
+
+        
+
+        h1 {
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .time {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 25px 0;
+            color: #d7c2c2;
+            transition: transform 0.2s ease;
+        }
+
+        .time.animate {
+            transform: scale(1.15);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+/* Touch down */
+button:active {
+    transform: translateY(1px) scale(0.97);
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.12),
+        inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:active::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+        
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .start {
+            background: linear-gradient(135deg, #0b46c6, #7076e8);
+        color: rgb(255, 255, 255);}
+
+        .pause {
+            background: linear-gradient(135deg, #ff6464, #ff0000);
+        color: rgb(255, 255, 255);
+        }
+
+        .reset {
+            margin-top: 15px;
+            width: 100%;
+            background: linear-gradient(135deg, #d81765, #d73ab8);
+            color: rgb(255, 255, 255);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-card">
+        <h1>Timer Counter</h1>
+        <div id="time" class="time">0</div>
+
+        <div class="buttons">
+            <button class="start" onclick="startTimer()">Start</button>
+            <button class="pause" onclick="pauseTimer()">Pause</button>
+        </div>
+
+        <button class="reset" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <script>
+        let count = 0;
+        let interval = null;
+        const timeEl = document.getElementById("time");
+
+        function startTimer() {
+            if (interval !== null) return; // prevent multiple timers
+
+            interval = setInterval(() => {
+                count++;
+                timeEl.innerText = count;
+
+                timeEl.classList.add("animate");
+                setTimeout(() => timeEl.classList.remove("animate"), 150);
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(interval);
+            interval = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            count = 0;
+            timeEl.innerText = count;
+        }
+    </script>
+
+</body>
+</html>
